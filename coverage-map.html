@@ -1071,7 +1071,21 @@ svg {
     <span><i class="county-line" aria-hidden="true"></i>County boundary</span>
     <span><i class="chased-swatch" aria-hidden="true"></i>Chased in <b id="chased-year-label">2026</b>: <b id="chased-count">52</b></span>
   </div>
-  <div class="history-viewer"><label for="history-year"><strong>View chase history</strong></label><select id="history-year"><option value="2026">2026</option><option value="2025">2025</option></select></div>
+  <div class="history-viewer"><label for="history-year"><strong>View chase history</strong></label><select id="history-year"><option value="2027">2027</option><option value="2026" selected>2026</option><option value="2025">2025</option></select></div>
+<section class="warning-history" aria-label="Historical warning layers">
+  <h3>Historical NWS warnings</h3>
+  <p class="warning-disclaimer">Archive only — not active warnings or tornado damage tracks.</p>
+  <div class="warning-controls">
+    <label><input type="checkbox" id="show-chases" checked> Counties chased</label>
+    <label><input type="checkbox" id="show-tornado" checked> <i class="warning-key tornado-key"></i> Tornado (<b id="tor-total">—</b>)</label>
+    <label><input type="checkbox" id="show-severe"> <i class="warning-key severe-key"></i> Severe thunderstorm (<b id="sv-total">—</b>)</label>
+  </div>
+  <label for="warning-choice">Inspect a warning</label>
+  <select id="warning-choice"><option value="">Select a historical warning</option></select>
+  <p id="warning-detail" aria-live="polite"></p>
+  <p id="warning-status" aria-live="polite">Loading historical archive…</p>
+  <small>Original issuance polygons from <a href="https://mesonet.agron.iastate.edu/archive/" target="_blank" rel="noopener">Iowa Environmental Mesonet</a>; archive years follow UTC. For current warnings visit <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a>.</small>
+</section>
   <p class="map-note">State and county boundaries provide geographic context. Geographic context only—field response remains weather- and safety-dependent.</p>
 </div>
 <style>
@@ -1124,6 +1138,7 @@ svg {
   const count = root.querySelector("#chased-count");
   const yearLabel = root.querySelector("#chased-year-label");
   const histories = {
+    "2027": [],
     "2026": ["12003","12023","12031","12039","12047","12065","12073","12079","12089","12121","12123","12129","13003","13007","13017","13019","13027","13037","13049","13061","13065","13069","13071","13075","13079","13081","13087","13093","13095","13099","13101","13131","13153","13155","13173","13177","13185","13201","13205","13225","13239","13243","13253","13259","13261","13273","13275","13277","13287","13299","13307","13321"],
     "2025": ["13315","13307","13299","13289","13287","13277","13275","13273","13271","13261","13259","13243","13235","13229","13225","13215","13091","13093","13095","13099","13101","13131","13153","13155","13205","13201","13185","13173","13161","13193","13177","13027","13001","13003","13005","13007","13017","13019","13023","13025","13037","13053","13321","13065","13069","13071","13075","13079","13081","13087","13253","13049","13239","13061","13039","13127","01045","01069","01067","12003","12023","12047","12067","12073","12121","12079","12063","12039","12037","12129","12065","12123","12029"]
   };
@@ -1134,6 +1149,7 @@ svg {
     count.textContent = String(selected.size);
     yearLabel.textContent = year;
   }
+  if (new Date().getFullYear() >= 2027) yearSelect.value = "2027";
   yearSelect.addEventListener("change", render);
   render();
 })();
@@ -1375,5 +1391,20 @@ svg {
     ?.addEventListener("load", initialize, { once: true });
 })();
 </script>
+<style>
+.warning-history{margin:14px 0 0;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.warning-history h3{font-size:15px;font-weight:750}.warning-disclaimer{font-size:12px;font-weight:650;margin:3px 0 8px}
+.warning-controls{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px;font-size:12px}
+.warning-controls label{display:flex;align-items:center;gap:5px}.warning-key{display:inline-block;width:17px;height:11px;border:2px solid}
+.tornado-key{border-color:#e52e35;background:#e52e3530}.severe-key{border-color:#eacb23;background:#eacb2330}
+.warning-history>label{font-size:12px;font-weight:650;display:block}.warning-history select{width:100%;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--background);color:var(--foreground);font:inherit;font-size:12px}
+#warning-status,#warning-detail{font-size:12px;line-height:1.45;margin:5px 0}#warning-detail:empty{display:none}
+.warning-history-hide-chases .county.is-chased-2026{fill:color-mix(in srgb,var(--muted) 62%,var(--background))!important;stroke:color-mix(in srgb,var(--foreground) 38%,transparent)!important;stroke-width:1.25!important}
+.warning-poly{stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer;fill-opacity:.09;stroke-opacity:.85}
+.warning-poly.tornado{stroke:#e52e35;fill:#e52e35}.warning-poly.severe{stroke:#dfbc00;fill:#f5db20}
+.warning-poly.selected{stroke-width:3;fill-opacity:.28;stroke-opacity:1}
+.warning-poly:hover,.warning-poly:focus{stroke-width:3;stroke-opacity:1}
+</style>
+<script src="warning-history.js?v=1"></script>
 </body>
 </html>
