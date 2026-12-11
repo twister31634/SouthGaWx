@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Responsible, community-focused severe-weather coverage across South Georgia, North Florida and Southeast Alabama.">
   <meta name="twitter:image" content="https://twister31634.github.io/SouthGaWx/assets/social-preview.jpg">
   <link rel="icon" href="assets/logo.webp">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <header class="site-header">
@@ -31,7 +31,7 @@
       <span><strong>Storm Chaser</strong><small>Larry Morrell</small></span>
     </a>
     <nav aria-label="Main navigation">
-      <a href="about.html">About Larry</a><a href="#area">Area</a><a href="#partners">Partners</a><a href="#sponsor">Sponsor</a><a href="suggestions.html">Suggestions</a><a class="nav-cta" href="active-weather.html">Active Weather</a>
+      <a href="about.html">About Larry</a><a href="#area">Area</a><a href="#regional-statistics">Weather Stats</a><a href="#partners">Partners</a><a href="#sponsor">Sponsor</a><a href="suggestions.html">Suggestions</a><a class="nav-cta" href="active-weather.html">Active Weather</a>
     </nav>
   </header>
 
@@ -90,6 +90,29 @@
       </div>
     </section>
 
+    <section class="regional-statistics" id="regional-statistics">
+      <div class="regional-stat-heading"><div><p class="section-kicker">Annual weather history</p><h2>Regional severe-weather statistics</h2><p>All counties in the coverage map, independent of chase activity.</p></div><label for="stats-year">Archive year <select id="stats-year"><option value="2027">2027</option><option value="2026" selected>2026</option></select></label></div>
+      <div class="regional-stat-grid">
+        <article class="regional-stat-card stat-tor"><strong data-stat="tor-warning">—</strong><span>Tornado warnings</span></article>
+        <article class="regional-stat-card stat-sv"><strong data-stat="sv-warning">—</strong><span>Severe thunderstorm warnings</span></article>
+        <article class="regional-stat-card stat-tor"><strong data-stat="tor-watch">—</strong><span>Tornado watches</span></article>
+        <article class="regional-stat-card stat-sv"><strong data-stat="sv-watch">—</strong><span>Severe thunderstorm watches</span></article>
+        <article class="regional-stat-card stat-mcd"><strong data-stat="mcd">—</strong><span>Severe-potential MCDs</span></article>
+        <article class="regional-stat-card stat-outlook"><strong data-stat="outlook-total">—</strong><span>Severe outlook days</span></article>
+      </div>
+      <h3>SPC Day 1 convective outlook days</h3>
+      <div class="regional-risk-grid">
+        <article style="--risk-color:#207c45"><span>Marginal (1/5)</span><strong data-stat="MRGL">—</strong></article>
+        <article style="--risk-color:#c99700"><span>Slight (2/5)</span><strong data-stat="SLGT">—</strong></article>
+        <article style="--risk-color:#cc6a16"><span>Enhanced (3/5)</span><strong data-stat="ENH">—</strong></article>
+        <article style="--risk-color:#b73235"><span>Moderate (4/5)</span><strong data-stat="MDT">—</strong></article>
+        <article style="--risk-color:#8b3ca4"><span>High (5/5)</span><strong data-stat="HIGH">—</strong></article>
+      </div>
+      <p class="regional-stat-note" id="stats-status" aria-live="polite">Loading annual archive…</p>
+      <p class="regional-stat-note">Counts are annual, historical and unique: original warning issuances intersecting the coverage area; watches by official county coverage and SPC watch number; SPC discussions explicitly labeled Severe Potential; and Day 1 outlook days counted once at the highest intersecting categorical risk (12Z–12Z convective day). General thunderstorm-only outlooks and watch-specific MCD updates are excluded. Archive years follow UTC. Warning counts are not confirmed tornado or storm counts.</p>
+      <p class="regional-stat-note">Source: <a href="https://mesonet.agron.iastate.edu/archive/" target="_blank" rel="noopener">Iowa Environmental Mesonet</a> archives of NWS and <a href="https://www.spc.noaa.gov/" target="_blank" rel="noopener">SPC</a> products. For active official warnings, visit <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a>.</p>
+    </section>
+
     <section class="social-feed" id="latest">
       <div class="social-feed-copy">
         <p class="section-kicker">Latest from the weather page</p>
@@ -142,5 +165,6 @@
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f0bc9376b80b49ab89b1c3198f6a5e19"}'></script>
   <!-- End Cloudflare Web Analytics -->
+  <script src="regional-statistics.js?v=1" defer></script>
 </body>
 </html>
