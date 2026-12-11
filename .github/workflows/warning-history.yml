@@ -11,7 +11,7 @@ concurrency:
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Update original warning polygons
@@ -23,5 +23,14 @@ jobs:
           git add data/warnings-*.json
           if ! git diff --cached --quiet; then
             git commit -m "Update regional warning archive"
+            git push
+          fi
+      - name: Update watches, severe-potential MCDs and Day 1 outlook totals
+        run: python3 scripts/update_regional_stats.py
+      - name: Commit regional statistics
+        run: |
+          git add data/regional-stats-*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update regional severe-weather statistics"
             git push
           fi
