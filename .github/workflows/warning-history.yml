@@ -1,0 +1,27 @@
+name: Archive regional storm warnings
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 9 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: warning-history
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update original warning polygons
+        run: python3 scripts/update_warning_history.py
+      - name: Commit archive
+        run: |
+          git config user.name "SouthGaWX warning archive"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/warnings-*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update regional warning archive"
+            git push
+          fi
