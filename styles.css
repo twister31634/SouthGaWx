@@ -266,3 +266,28 @@ footer p a { color: var(--electric); text-decoration: underline; }
 }
 
 @media (max-width: 760px) { .official-sponsor-grid { grid-template-columns: 1fr; } .official-sponsor-meta { align-items: flex-start; flex-direction: column; } }
+
+/* Annual regional severe-weather history */
+.regional-statistics { padding: 66px max(5vw, 24px); background: #f4f2ed; color: var(--navy); border-top: 1px solid #d9d5cb; }
+.regional-stat-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; max-width: 1180px; margin: 0 auto 24px; }
+.regional-stat-heading h2 { margin: 0 0 12px; }
+.regional-stat-heading p { margin: 0; }
+.regional-stat-heading label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 700; min-width: 120px; }
+.regional-stat-heading select { font: inherit; padding: 10px 14px; border: 1px solid #cbd4d7; border-radius: 8px; color: var(--navy); background: white; }
+.regional-stat-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; max-width: 1180px; margin: auto; }
+.regional-stat-card { background: white; border: 1px solid #d9d5cb; border-top: 4px solid var(--blue); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.regional-stat-card strong { font-size: clamp(28px, 4vw, 48px); line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.regional-stat-card span { font-weight: 650; font-size: 14px; }
+.regional-stat-card.stat-tor { border-top-color: #d32e35; }
+.regional-stat-card.stat-sv { border-top-color: #d7ae00; }
+.regional-stat-card.stat-mcd { border-top-color: #376bac; }
+.regional-stat-card.stat-outlook { border-top-color: #247e4a; }
+.regional-statistics h3 { max-width: 1180px; margin: 30px auto 13px; font-size: 20px; }
+.regional-risk-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; max-width: 1180px; margin: auto; }
+.regional-risk-grid article { background: white; border: 1px solid #d9d5cb; border-left: 5px solid var(--risk-color); border-radius: 8px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
+.regional-risk-grid span { font-size: 13px; font-weight: 650; }
+.regional-risk-grid strong { font-size: 28px; font-variant-numeric: tabular-nums; }
+.regional-stat-note { max-width: 1180px; margin: 12px auto 0; font-size: 13px; line-height: 1.5; }
+.regional-stat-note a { text-decoration: underline; }
+@media (max-width: 700px) { .regional-statistics { padding: 42px 20px; } .regional-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .regional-risk-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .regional-stat-heading { align-items: start; flex-direction: column; } }
+@media (max-width: 360px) { .regional-stat-grid { grid-template-columns: 1fr; } }
