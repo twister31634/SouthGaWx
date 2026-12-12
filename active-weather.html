@@ -119,6 +119,23 @@
     @media(max-width:800px){
       .active-main{padding-top:104px}.active-intro,.weather-heading{align-items:flex-start;flex-direction:column}.live-viewer-head{align-items:flex-start;flex-direction:column}.youtube-link{width:100%;justify-content:center}.status-strip,.regional-grid{grid-template-columns:1fr}.status-card{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}.status-card:last-child{border-bottom:0}.radar-shell{height:72vh;min-height:540px}.layer-panel{top:12px;right:12px;width:180px}.warning-legend{left:12px;right:205px;top:12px}.radar-controls{left:12px;right:12px;bottom:12px;grid-template-columns:auto 1fr}.time-readout{grid-column:1/-1;text-align:center}.active-disclaimer{flex-direction:column}.active-disclaimer strong{white-space:normal}.outlook-preview,.national-panel{grid-template-columns:1fr}.outlook-preview figure,.regional-outlook-map-wrap,#regional-outlook-map{min-height:360px}.national-image{min-height:300px}
     }
+  
+    .regional-grid {grid-template-columns:minmax(0,1fr)}
+    #tri-state {background:#0c2236;color:#fff;scroll-margin-top:110px}
+    #tri-state [hidden]{display:none!important}
+    .tri-board{display:grid;grid-template-columns:minmax(0,1fr) 25%;align-items:center;background:#091b2d}
+    .tri-board canvas{display:block;width:100%;height:auto}
+    .tri-side{padding:clamp(12px,1.6vw,28px);font-size:clamp(15px,1.5vw,22px)}
+    .tri-side h4{font-size:.78em;color:#68dcec;text-transform:uppercase;letter-spacing:.06em;margin:0 0 .7em}
+    .tri-side strong{display:block;font-size:1.4em;margin-bottom:1.2em}
+    .tri-side p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:.6em 0;margin:0;border-top:1px solid #305165;color:white}
+    .tri-side small{display:block;font-size:.75em;line-height:1.45;color:#c2d7e8;margin-top:1em}
+    #tri-state #key,.tri-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;padding:14px;font-size:14px}
+    #tri-state #key b{color:#081a2c;padding:5px 12px;border-radius:4px}
+    #tri-state #stamp,#tri-state #note{text-align:center;color:#bce7f6;padding:6px;font-size:15px}
+    .tri-foot a{color:#75e2f5;margin:0 6px}
+    .tri-foot button{margin:0}
+    @media(max-width:800px){.tri-board{grid-template-columns:1fr}.tri-side{padding:16px}.tri-side strong{margin-bottom:12px}}
   </style>
 </head>
 <body>
@@ -151,12 +168,22 @@
     <section class="weather-content" aria-labelledby="regional-guidance-title">
       <div class="weather-heading"><div><p class="section-kicker">Official regional guidance</p><h2 id="regional-guidance-title">Outlooks &amp; discussions</h2></div><p>SPC outlooks describe the broader severe-weather potential. Mesoscale discussions provide shorter-term context when conditions are becoming more focused.</p></div>
       <div class="regional-grid">
-        <article class="weather-panel">
-          <div class="weather-panel-head"><h3>Regional outlooks</h3><a class="official-link" href="https://www.spc.noaa.gov/products/outlook/" target="_blank" rel="noreferrer">SPC outlooks ↗</a></div>
-          <div class="outlook-preview">
-            <figure><div class="regional-outlook-map-wrap"><div id="regional-outlook-map" aria-label="Current Day 1 SPC outlook over regional county map"></div><div class="outlook-map-legend" aria-label="SPC outlook categories"><span><i style="background:#c1e9c1"></i>TSTM</span><span><i style="background:#66a366"></i>MRGL</span><span><i style="background:#ffe066"></i>SLGT</span><span><i style="background:#ffa366"></i>ENH</span><span><i style="background:#e06666"></i>MDT</span><span><i style="background:#ff66ff"></i>HIGH</span></div></div></figure>
-            <div class="outlook-copy"><strong>South Georgia and nearby region</strong><p>Use the official outlook to see whether organized severe weather is forecast within South Georgia, North Florida or Southeast Alabama. Outlook categories are not warnings.</p><div class="outlook-links"><a href="https://www.spc.noaa.gov/products/outlook/day1otlk.html" target="_blank" rel="noreferrer">Day 1</a><a href="https://www.spc.noaa.gov/products/outlook/day2otlk.html" target="_blank" rel="noreferrer">Day 2</a><a href="https://www.spc.noaa.gov/products/outlook/day3otlk.html" target="_blank" rel="noreferrer">Day 3</a></div><div class="outlook-status" aria-live="polite"><strong id="outlook-status">Loading current SPC outlook…</strong><br><span id="outlook-updated">Waiting for a successful update</span></div><button class="outlook-retry" id="outlook-retry" type="button">Retry outlook</button></div>
+        <article class="weather-panel" id="tri-state">
+          <div class="weather-panel-head"><h3>Regional Convective Outlook · Day 1</h3><a class="official-link" href="https://www.spc.noaa.gov/products/outlook/day1otlk.html" target="_blank" rel="noreferrer">SPC Day 1 ↗</a></div>
+          <p id="note" role="status">Loading regional outlook…</p>
+          <div id="display" hidden>
+            <div class="tri-board">
+              <canvas width="1864" height="1168" aria-label="SPC Day 1 outlook for South Georgia, North Florida and Southeast Alabama with 22 town labels"></canvas>
+              <div class="tri-side">
+                <h4>Highest risk in view</h4><strong id="risk"></strong>
+                <h4>Associated hazards</h4>
+                <p>Tornado <b id="h0"></b></p><p>Hail <b id="h1"></b></p><p>Wind <b id="h2"></b></p>
+                <small>Highest SPC probability shown anywhere in the map area. No contour does not mean zero risk.</small>
+              </div>
+            </div>
+            <div id="key"></div><div id="stamp"></div>
           </div>
+          <div class="tri-foot"><span>WX Aware · Outlooks are not warnings.</span><a href="https://www.spc.noaa.gov/products/outlook/day2otlk.html">Day 2</a><a href="https://www.spc.noaa.gov/products/outlook/day3otlk.html">Day 3</a><button class="outlook-retry" type="button">Refresh outlook</button></div>
         </article>
         <article class="weather-panel">
           <div class="weather-panel-head"><h3>Regional mesoscale discussions</h3><a class="official-link" href="https://www.spc.noaa.gov/products/md/" target="_blank" rel="noreferrer">All SPC MCDs ↗</a></div>
@@ -182,6 +209,7 @@
     <span>© 2026 Storm Chaser Larry Morrell</span>
     <p class="footer-disclaimer">This independently operated website is not operated by or endorsed by NOAA, the National Weather Service, the SKYWARN program, emergency management or any public-safety agency. Larry’s participation as a trained volunteer SKYWARN spotter does not make this an official government weather service. Always follow official National Weather Service warnings and instructions from local emergency officials.</p>
   </footer>
+  <script defer src="assets/tri-state-22.js"></script>
   <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script>
     const REGION_BOUNDS = L.latLngBounds([28.85,-86.15],[33.15,-80.55]);
@@ -257,65 +285,6 @@
         }}).addTo(countyGroup);
       }catch(error){console.warn("County boundaries could not load",error);}
     }
-    const outlookMap=L.map("regional-outlook-map",{zoomControl:true,attributionControl:false,minZoom:5,maxZoom:9,maxBounds:L.latLngBounds([27,-88],[35,-78])});
-    outlookMap.createPane("outlookRiskPane");outlookMap.getPane("outlookRiskPane").style.zIndex="410";
-    outlookMap.createPane("outlookCountyPane");outlookMap.getPane("outlookCountyPane").style.zIndex="430";outlookMap.getPane("outlookCountyPane").style.pointerEvents="none";
-    outlookMap.fitBounds(REGION_BOUNDS,{padding:[5,5]});
-    const outlookLayerGroup=L.layerGroup().addTo(outlookMap),outlookCountyGroup=L.layerGroup().addTo(outlookMap);
-    const outlookStatus=document.getElementById("outlook-status"),outlookUpdated=document.getElementById("outlook-updated"),outlookRetry=document.getElementById("outlook-retry");
-    const outlookQuery=new URLSearchParams({where:"1=1",geometry:"-86.15,28.85,-80.55,33.15",geometryType:"esriGeometryEnvelope",inSR:"4326",spatialRel:"esriSpatialRelIntersects",outFields:"BASENAME,NAME,STATE",returnGeometry:"true",outSR:"4326",f:"geojson"});
-
-    async function fetchJsonAttempt(url,timeout=15000){
-      const response=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(timeout)});
-      if(!response.ok)throw new Error(`Feed returned ${response.status}`);
-      return response.json();
-    }
-    async function fetchCurrentOutlook(){
-      const liveUrl="https://www.spc.noaa.gov/products/outlook/day1otlk_cat.nolyr.geojson";
-      let lastError;
-      for(let attempt=1;attempt<=2;attempt++){
-        try{return{data:await fetchJsonAttempt(`${liveUrl}?t=${Date.now()}`,15000),source:"live"};}
-        catch(error){lastError=error;if(attempt<2)await new Promise(resolve=>setTimeout(resolve,1200));}
-      }
-      try{return{data:await fetchJsonAttempt(`assets/data/day1-outlook.geojson?t=${Date.now()}`,10000),source:"backup"};}
-      catch(error){throw lastError||error;}
-    }
-    async function loadOutlookCounties(){
-      try{
-        const counties=await fetchJsonWithFallback("assets/data/regional-counties-simple.geojson","assets/data/regional-counties-simple.geojson","force-cache");
-        outlookCountyGroup.clearLayers();
-        L.geoJSON(counties,{pane:"outlookCountyPane",style:{color:"#172830",weight:1.25,opacity:1,fillOpacity:0},onEachFeature:(feature,layer)=>{
-          const name=feature.properties?.BASENAME||feature.properties?.NAME;if(name)layer.bindTooltip(name,{permanent:true,direction:"center",className:"outlook-county-label",opacity:.92});
-        }}).addTo(outlookCountyGroup);
-      }catch(error){console.warn("Regional outlook county layer unavailable",error);}
-    }
-    async function loadRegionalOutlookMap(){
-      outlookRetry.disabled=true;outlookStatus.textContent="Checking the current SPC outlook…";
-      try{
-        const result=await fetchCurrentOutlook();
-        outlookLayerGroup.clearLayers();
-        L.geoJSON(result.data,{pane:"outlookRiskPane",style:feature=>({color:feature.properties?.stroke||"#52636b",weight:1.5,fillColor:feature.properties?.fill||"#c1e9c1",fillOpacity:.48}),onEachFeature:(feature,layer)=>layer.bindTooltip(feature.properties?.LABEL2||feature.properties?.LABEL||"SPC outlook")}).addTo(outlookLayerGroup);
-        const now=new Date().toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"});
-        outlookStatus.textContent=result.source==="live"?"Live SPC outlook loaded":"Saved SPC outlook loaded while the live feed is slow";
-        outlookUpdated.textContent=`Last successfully checked: ${now}`;
-      }catch(error){
-        outlookStatus.textContent="Outlook layer temporarily unavailable";
-        outlookUpdated.textContent="County boundaries remain available. Use the official SPC link or retry.";
-      }finally{outlookRetry.disabled=false;setTimeout(()=>outlookMap.invalidateSize(),100);}
-    }
-    function scheduleNextOutlookRefresh(){
-      const now=Date.now(),scheduledUtc=[[1,8],[6,8],[13,8],[16,38],[20,8]];
-      const candidates=[];
-      for(let dayOffset=0;dayOffset<=1;dayOffset++){
-        const date=new Date(now);date.setUTCDate(date.getUTCDate()+dayOffset);
-        scheduledUtc.forEach(([hour,minute])=>candidates.push(Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate(),hour,minute)));
-      }
-      const next=candidates.find(time=>time>now)||now+21600000;
-      setTimeout(async()=>{await loadRegionalOutlookMap();scheduleNextOutlookRefresh();},next-now);
-      return new Date(next);
-    }
-    outlookRetry.addEventListener("click",loadRegionalOutlookMap);
-
     const nationalOutlookImage=document.getElementById("national-outlook-image");
     let nationalOutlookAttempt=0;
     nationalOutlookImage.addEventListener("error",()=>{
@@ -383,7 +352,7 @@
     document.getElementById("warnings-toggle").addEventListener("change",event=>event.target.checked?warningGroup.addTo(map):map.removeLayer(warningGroup));
     document.getElementById("location-toggle").addEventListener("change",event=>event.target.checked?locationGroup.addTo(map):map.removeLayer(locationGroup));
     map.on("dragstart",()=>{document.getElementById("follow-toggle").checked=false;});
-    loadRadar();loadCounties();loadOutlookCounties();loadRegionalOutlookMap();scheduleNextOutlookRefresh();loadWarnings();loadRegionalMCDs();loadChaseLink();setInterval(loadRadar,300000);setInterval(loadWarnings,60000);setInterval(loadRegionalMCDs,300000);setInterval(loadChaseLink,10000);
+    loadRadar();loadCounties();loadWarnings();loadRegionalMCDs();loadChaseLink();setInterval(loadRadar,300000);setInterval(loadWarnings,60000);setInterval(loadRegionalMCDs,300000);setInterval(loadChaseLink,10000);
   </script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f0bc9376b80b49ab89b1c3198f6a5e19"}'></script>
