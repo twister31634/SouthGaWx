@@ -1,0 +1,18 @@
+name = "southgawx-facebook-feed"
+main = "worker.mjs"
+compatibility_date = "2026-12-12"
+workers_dev = true
+
+[vars]
+FB_GRAPH_VERSION = "v27.0"
+FB_PAGE_ID = "985191061338344"
+# Keep off until signed-out Page access and the read probe are verified.
+FB_PUBLIC_PAGE_VERIFIED = "no"
+SITE_ORIGINS = "https://twister31634.github.io"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[kv_namespaces]]
+binding = "FEED"
+id = "REPLACE_WITH_SEPARATE_KV_NAMESPACE_ID"

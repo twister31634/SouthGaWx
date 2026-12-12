@@ -1,0 +1,9 @@
+#facebook-updates { min-width: 0; }
+#facebook-updates .fb-status { margin: 0 4px 14px; color: #3c4d57; font-size: .89rem; }
+#facebook-updates .fb-posts { display: grid; gap: 12px; }
+#facebook-updates .fb-post { background: #f5f7f8; border: 1px solid #d7dfe1; border-radius: 10px; padding: 14px; min-width: 0; }
+#facebook-updates .fb-post time { display: block; font-size: .8rem; font-weight: 700; color: #3c4d57; }
+#facebook-updates .fb-post p { color: var(--navy); margin: 8px 0; white-space: pre-line; overflow-wrap: anywhere; }
+#facebook-updates .fb-post img { display: block; width: 100%; max-height: 20rem; object-fit: contain; margin: 8px 0; border-radius: 6px; background: #e6ebee; }
+#facebook-updates a { display: inline-block; color: #154769; text-decoration: underline; text-underline-offset: 2px; font-weight: 700; }
+#facebook-updates .fb-post a { margin-top: 5px; }
