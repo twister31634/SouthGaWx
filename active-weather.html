@@ -275,7 +275,7 @@
   <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script>
     const REGION_BOUNDS = L.latLngBounds([28.85,-86.15],[33.15,-80.55]);
-    const CHASELINK_FEED_URL = ""; // Added when the secure ChaseLink bridge is ready.
+    const CHASELINK_FEED_URL = "https://southgawx-follow-larry.ollow-arry.workers.dev/position";
     const COUNTY_QUERY_URL = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query";
     async function fetchJsonWithFallback(url,fallback,cache="no-store"){
       try{
@@ -387,25 +387,53 @@
         }).join("");
       }catch(error){container.innerHTML='<div class="empty-state">The regional MCD feed is temporarily unavailable. Use the official SPC link above for current discussions.</div>';}
     }
-    let chaseMarker=null;
-    async function loadChaseLink(){
-      if(!CHASELINK_FEED_URL){chaseStatus.textContent="ChaseLink bridge pending • not currently live";return;}
-      try{
-        const response=await fetch(`${CHASELINK_FEED_URL}?t=${Date.now()}`,{cache:"no-store"}); const data=await response.json();
-        const age=Date.now()-new Date(data.updatedAt).getTime(),active=data.active&&data.hasFix&&age<90000;
-        if(active){
-          const position=[data.latitude,data.longitude];
-          if(!chaseMarker){chaseMarker=L.marker(position,{icon:L.divIcon({className:"",html:'<div class="chase-marker"></div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(locationGroup);}
-          else{chaseMarker.setLatLng(position);}
-          chaseMarker.bindPopup(`<strong>Storm Chaser Larry Morrell</strong><br>Live field coverage${Number.isFinite(data.speedMPH)?`<br>${Math.round(data.speedMPH)} mph`:""}`);
-          if(document.getElementById("follow-toggle").checked)map.panTo(position,{animate:true,duration:1});
-          chaseStatus.textContent="Live field coverage • ChaseLink active";chaseDot.classList.add("online");
-        }else{
-          if(chaseMarker){locationGroup.removeLayer(chaseMarker);chaseMarker=null;}
-          chaseStatus.textContent="Not currently providing live field coverage";chaseDot.classList.remove("online");
-        }
-      }catch(error){chaseStatus.textContent="ChaseLink offline • no live field position";chaseDot.classList.remove("online");}
+    let chaseMarker=null, chaseExpiry, loadingPosition=false;
+    const followLarry=document.getElementById("follow-toggle");
+    const showLarry=document.getElementById("location-toggle");
+    function clearPosition(message="Not currently providing live field coverage"){
+      clearTimeout(chaseExpiry);
+      if(chaseMarker) locationGroup.removeLayer(chaseMarker);
+      chaseMarker=null;
+      chaseStatus.textContent=message;
+      chaseDot.classList.remove("online");
     }
+    async function loadChaseLink(){
+      if(loadingPosition) return;
+      loadingPosition=true;
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),6500);
+      try{
+        const response=await fetch(CHASELINK_FEED_URL,{cache:"no-store",credentials:"omit",signal:controller.signal});
+        if(!response.ok) throw Error("Position unavailable");
+        const data=await response.json();
+        const age=Date.now()-Date.parse(data.updatedAt);
+        const {latitude:lat,longitude:lon}=data;
+        if(data.active!==true||data.hasFix!==true||!Number.isFinite(age)||age < -10000||age>=45000||
+           !Number.isFinite(lat)||Math.abs(lat)>90||!Number.isFinite(lon)||Math.abs(lon)>180||(lat===0&&lon===0)){
+          clearPosition();return;
+        }
+        const position=[lat,lon];
+        if(!chaseMarker){
+          chaseMarker=L.marker(position,{title:"Larry Morrell",icon:L.divIcon({className:"",html:'<div class="chase-marker"></div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(locationGroup);
+          chaseMarker.bindPopup("<strong>Storm Chaser Larry Morrell</strong><br>Live GPS position");
+        }else chaseMarker.setLatLng(position);
+        if(followLarry.checked&&showLarry.checked) map.panTo(position,{animate:true,duration:1});
+        chaseStatus.textContent="Live GPS position • ChaseLink active";
+        chaseDot.classList.add("online");
+        clearTimeout(chaseExpiry);
+        chaseExpiry=setTimeout(()=>clearPosition(),45000-Math.max(0,age));
+      }catch{clearPosition("ChaseLink offline • no live field position");}
+      finally{clearTimeout(timeout);loadingPosition=false;}
+    }
+    followLarry.addEventListener("change",()=>{
+      if(!followLarry.checked)return;
+      showLarry.checked=true;
+      locationGroup.addTo(map);
+      if(chaseMarker)map.panTo(chaseMarker.getLatLng());
+      else loadChaseLink();
+    });
+    showLarry.addEventListener("change",()=>{if(!showLarry.checked)followLarry.checked=false});
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadChaseLink()});
     document.getElementById("play-pause").addEventListener("click",event=>{playing=!playing;event.currentTarget.textContent=playing?"Pause":"Play";event.currentTarget.setAttribute("aria-label",playing?"Pause radar animation":"Play radar animation");playing?startAnimation():clearInterval(animationTimer)});
     timeline.addEventListener("input",event=>showRadarFrame(Number(event.target.value)));
     document.getElementById("opacity").addEventListener("input",event=>radarLayer?.setOpacity(Number(event.target.value)/100));
