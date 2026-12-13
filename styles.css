@@ -21,7 +21,7 @@ img { display: block; max-width: 100%; }
   border-bottom: 1px solid rgba(255,255,255,.1);
 }
 .brand { display: flex; align-items: center; gap: 13px; }
-.brand img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.brand img { width:72px; height:72px; flex:none; border-radius:0; object-fit:contain; }
 .brand span { display: flex; flex-direction: column; text-transform: uppercase; line-height: 1; letter-spacing: .04em; }
 .brand strong { font-size: 15px; }
 .brand small { margin-top: 5px; font-size: 12px; color: #9ed9e9; letter-spacing: .12em; }
@@ -59,7 +59,7 @@ nav a:hover { color: var(--electric); }
 .social-links a:hover { background: rgba(85,198,232,.18); }
 .hero-mark { display: flex; flex-direction: column; align-items: center; }
 .logo-halo { width: min(360px, 100%); aspect-ratio: 1; padding: 18px; border-radius: 50%; border: 1px solid rgba(85,198,232,.3); box-shadow: 0 0 70px rgba(85,198,232,.12); }
-.logo-halo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.logo-halo img { width:100%; height:100%; object-fit:contain; }
 .hero-mark p { margin: 20px 0 0; color: #8ad8ec; text-transform: uppercase; letter-spacing: .22em; font-size: 11px; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -222,7 +222,10 @@ footer p a { color: var(--electric); text-decoration: underline; }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-top: 62px; }
-  .hero-mark { display: none; }
+  .hero-mark { display:flex; grid-row:1; text-align:center; }
+  .hero .logo-halo { width:clamp(144px,38vw,218px); padding:0; }
+  .hero-mark p { display:none; }
+  .hero { padding-top:26px; gap:22px; grid-template-columns:minmax(0,1fr); }
   .intro, .sponsor, .area, .social-feed { grid-template-columns: 1fr; }
   .coverage-grid, .partner-grid { grid-template-columns: 1fr; }
   .partner-grid { max-width: 600px; margin: 0 auto; }
@@ -238,7 +241,7 @@ footer p a { color: var(--electric); text-decoration: underline; }
 
 @media (max-width: 620px) {
   .site-header { min-height: 74px; }
-  .brand img { width: 48px; height: 48px; }
+  .brand img { width:56px; height:56px; }
   .brand strong { font-size: 13px; }
   nav a:not(.nav-cta) { display: none; }
   .nav-cta { padding: 10px 14px; }
@@ -291,3 +294,14 @@ footer p a { color: var(--electric); text-decoration: underline; }
 .regional-stat-note a { text-decoration: underline; }
 @media (max-width: 700px) { .regional-statistics { padding: 42px 20px; } .regional-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .regional-risk-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .regional-stat-heading { align-items: start; flex-direction: column; } }
 @media (max-width: 360px) { .regional-stat-grid { grid-template-columns: 1fr; } }
+
+.site-header { flex-wrap:wrap; gap:12px; }
+.site-header .brand { flex:none; }
+.site-header nav { flex-wrap:wrap; row-gap:16px; }
+@media(max-width:620px){
+  .site-header { padding:9px 12px; gap:8px; }
+  .site-header .brand { gap:6px; }
+  .site-header .brand small { font-size:10px; }
+  .site-header .nav-cta { font-size:10px; padding:10px 8px; letter-spacing:.05em; }
+  .hero .hero-copy { min-width:0; }
+}
