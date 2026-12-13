@@ -190,9 +190,30 @@
       <p>Regional reflectivity, official warning polygons and live field position when ChaseLink is active. This page is informational and never replaces official warning sources.</p>
     </section>
     <section class="live-viewer" aria-labelledby="youtube-live-title">
-      <div class="live-viewer-head"><div class="live-viewer-title"><i aria-hidden="true"></i><div><strong id="youtube-live-title">Larry’s live coverage</strong><span>YouTube Live • Storm Chaser Larry Morrell</span></div></div><a class="youtube-link" href="https://www.youtube.com/@LarryMorrell/live" target="_blank" rel="noreferrer">Open on YouTube ↗</a></div>
-      <div class="live-video-frame"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCTXA_HqEBpMEY2QPTeTRdWw&amp;autoplay=1&amp;mute=1&amp;rel=0" title="Storm Chaser Larry Morrell live coverage on YouTube" loading="eager" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-      <p class="live-viewer-note">When Larry is not broadcasting, YouTube may display that the video is unavailable. Use “Open on YouTube” for the channel and upcoming streams.</p>
+      <div class="live-viewer-head">
+        <div class="live-viewer-title"><div><strong id="youtube-live-title">Latest broadcast</strong><span>Storm Chaser Larry Morrell • YouTube</span></div></div>
+        <button type="button" id="switch-coverage" class="youtube-link" style="cursor:pointer">Check live coverage</button>
+      </div>
+      <div class="live-video-frame"><iframe id="coverage-player" src="https://www.youtube.com/embed/videoseries?list=UULVTXA_HqEBpMEY2QPTeTRdWw&amp;rel=0" title="Latest broadcast and earlier streams" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <p class="live-viewer-note"><span id="coverage-note">Recordings show conditions at the time of broadcast. Check the date before relying on any alerts.</span> <a style="color:white" href="https://www.youtube.com/playlist?list=UULVTXA_HqEBpMEY2QPTeTRdWw" target="_blank" rel="noreferrer">All streams ↗</a> · <a style="color:white" href="https://www.youtube.com/@LarryMorrell/live" target="_blank" rel="noreferrer">Live on YouTube ↗</a></p>
+      <script>
+        (() => {
+          const player = document.getElementById('coverage-player');
+          const replay = player.src;
+          const button = document.getElementById('switch-coverage');
+          const heading = document.getElementById('youtube-live-title');
+          const note = document.getElementById('coverage-note');
+          const replayNote = note.textContent;
+          let live = false;
+          button.addEventListener('click', () => {
+            live = !live;
+            player.src = live ? 'https://www.youtube.com/embed/live_stream?channel=UCTXA_HqEBpMEY2QPTeTRdWw&autoplay=1&mute=1&rel=0' : replay;
+            player.title = heading.textContent = live ? 'Live coverage' : 'Latest broadcast';
+            button.textContent = live ? 'Back to latest broadcast' : 'Check live coverage';
+            note.textContent = live ? 'If the channel is off air, select “Back to latest broadcast” for the replay.' : replayNote;
+          });
+        })();
+      </script>
     </section>
     <section class="status-strip" aria-label="Current service status">
       <article class="status-card"><i class="status-dot online" aria-hidden="true"></i><div><strong>Radar feed</strong><span id="radar-status">Connecting to regional reflectivity…</span></div></article>
