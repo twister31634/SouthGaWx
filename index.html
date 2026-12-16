@@ -122,12 +122,12 @@
     <section class="area" id="area">
       <div class="area-copy">
         <p class="section-kicker">Primary coverage focus</p><h2>South Georgia<br>North Florida<br>&amp; Southeast Alabama</h2>
-        <p>The map covers South Georgia, North Florida and Southeast Alabama, with a Georgia inset showing chase history from Macon through Atlanta. Filter Larry’s storm reports by year and report type from 2013 through 2026. Use the separate chase history selector to view counties Larry actively chased in during 2025–2027 and historical NWS warning polygons beginning in 2026. Historical warnings are not active warnings or tornado damage tracks. Field response always depends on the weather setup, travel conditions, safety, timing and available resources.</p>
+        <p>The map covers South Georgia, North Florida and Southeast Alabama, with a Georgia inset showing chase history from Macon through Atlanta. Turn on Chase tracks to explore recorded routes by year or date. Not all chase tracks are available. Filter Larry’s storm reports by year and report type from 2013 through 2026. Use the separate chase history selector to view counties Larry actively chased in during 2025–2027 and historical NWS warning polygons beginning in 2026. Historical warnings are not active warnings or tornado damage tracks. Field response always depends on the weather setup, travel conditions, safety, timing and available resources.</p>
         <div class="area-tags"><span>South Georgia</span><span>North Florida</span><span>Southeast Alabama</span><span>2025–2027 chase history</span></div>
         <small>State and county boundaries provide geographic context—not a guaranteed field-response boundary.</small>
       </div>
       <div class="map-frame">
-        <iframe id="history-map" title="Storm reports, chase counties and historical warning map" src="coverage-map.html?v=20261216-reports" loading="lazy"></iframe>
+        <iframe id="history-map" title="Chase tracks, storm reports, chase counties and historical warning map" src="coverage-map.html?v=20261216-tracks" loading="lazy"></iframe>
         <script>
           window.addEventListener('message',e=>{
             const frame=document.getElementById('history-map');
@@ -135,7 +135,7 @@
               frame.style.height=Math.max(480,Math.min(3000,e.data.height))+'px';
           });
         </script>
-        <a href="coverage-map.html?v=20261216-reports" target="_blank" rel="noopener">Open full chase history map ↗</a>
+        <a href="coverage-map.html?v=20261216-tracks" target="_blank" rel="noopener">Open full chase history map ↗</a>
       </div>
     </section>
 
