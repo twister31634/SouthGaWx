@@ -127,7 +127,7 @@
         <small>State and county boundaries provide geographic context—not a guaranteed field-response boundary.</small>
       </div>
       <div class="map-frame">
-        <iframe id="history-map" title="Storm reports, chase counties and historical warning map" src="coverage-map.html?v=20261216-counties" loading="lazy"></iframe>
+        <iframe id="history-map" title="Storm reports, chase counties and historical warning map" src="coverage-map.html?v=20261216-autocounties" loading="lazy"></iframe>
         <script>
           window.addEventListener('message',e=>{
             const frame=document.getElementById('history-map');
@@ -135,7 +135,7 @@
               frame.style.height=Math.max(480,Math.min(3000,e.data.height))+'px';
           });
         </script>
-        <a href="coverage-map.html?v=20261216-counties" target="_blank" rel="noopener">Open full chase history map ↗</a>
+        <a href="coverage-map.html?v=20261216-autocounties" target="_blank" rel="noopener">Open full chase history map ↗</a>
       </div>
     </section>
 
