@@ -1081,6 +1081,24 @@ svg {
 <text class="county-label" x="672.4" y="615.0" text-anchor="middle">Dixie</text>
 <text class="county-label" x="383.8" y="505.1" text-anchor="middle">Liberty</text></g>
   </svg>
+<section id="reports-panel" aria-label="Storm report archive">
+<div class="rp-head"><strong>Storm reports</strong><span id="rp-count" aria-live="polite"></span><label><input type="checkbox" id="rp-show" checked> Show pins</label></div>
+<div class="rp-controls"><label>Report year<select id="rp-year"><option value="">All years</option></select></label><label>Report type<select id="rp-type"><option value="">All types</option></select></label><button type="button" id="rp-reset">Reset</button></div>
+<div id="rp-key"></div>
+<label>Inspect a report<select id="rp-list"></select></label>
+<p id="rp-info" aria-live="polite"></p>
+<small>Historical observations, not confirmed tracks. Report filters are independent of the chase and warning year. Lines connect nearby pins to approximate locations. A report can have multiple tags.</small>
+</section>
+<style>
+#reports-panel{margin:12px 0;padding:13px;border-radius:12px;background:var(--card);border:1px solid var(--border);font-size:13px;line-height:1.45}
+#reports-panel select,#reports-panel button{font:inherit;border:1px solid var(--border);border-radius:6px;padding:7px;background:var(--background);color:var(--foreground);display:block;width:100%;min-width:0;cursor:pointer}
+#reports-panel label{font-weight:600;min-width:0;display:block}
+.rp-head,#rp-key{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}.rp-head strong{font-size:17px}.rp-head label{margin-left:auto}
+.rp-controls{display:grid;grid-template-columns:1fr 1.4fr auto;align-items:end;gap:8px;margin:10px 0}
+#rp-key{font-size:11px;margin:10px 0}#rp-key i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #193047;margin-right:4px}
+#rp-info{margin:6px 0;font-weight:600}#reports-panel small{font-size:11px;display:block}
+#rp-layer g{cursor:pointer}#rp-layer g:hover circle,#rp-layer g:focus circle{stroke:#fff;stroke-width:4}
+</style>
   <div class="map-key" aria-label="Map legend">
     <span><i class="county-line" aria-hidden="true"></i>County boundary</span>
     <span><i class="chased-swatch" aria-hidden="true"></i>Chased in <b id="chased-year-label">2026</b>: <b id="chased-count">68</b></span>
@@ -1421,5 +1439,55 @@ svg {
 .warning-poly:hover,.warning-poly:focus{stroke-width:3;stroke-opacity:1}
 </style>
 <script src="warning-history.js?v=1"></script>
-</body>
+<script>
+(()=>{
+const data=[["71496","2026-07-29","Colquitt",561,320,["other"],0],["71200","2026-07-10","Mitchell",509,355,["other"],0],["70350","2026-06-19","Calhoun",444,289,["wind"],0],["67573","2026-03-06","Mitchell",504,336,["hail"],0],["67479","2026-01-25","Miller",420,363,["tornado"],0],["66213","2025-06-26","Cook",632,339,["wind"],0],["66154","2025-06-25","Colquitt",540,333,["hail"],0],["66152","2025-06-25","Colquitt",549,342,["hail"],0],["66151","2025-06-25","Colquitt",549,342,["wind"],0],["65389","2025-05-30","Bibb",-9,522,["wallcloud","rotation"],0],["65152","2025-05-21","Tift",603,313,["wallcloud","rotation"],0],["63526","2025-03-16","Glynn",934,342,["funnelcloud"],0],["63525","2025-03-16","Mitchell",531,326,["other","damage"],0],["63523","2025-03-16","Colquitt",539,328,["tornado"],0],["63028","2024-09-25","Colquitt",583,352,["funnelcloud"],0],["62827","2024-08-19","Colquitt",566,327,["wind"],0],["62660","2024-08-05","Brooks",607,372,["other"],0],["59806","2024-03-15","Tift",611,319,["hail"],0],["59693","2024-03-09","Lanier",706,356,["funnelcloud"],0],["59692","2024-03-09","Berrien",672,365,["wallcloud","rotation"],0],["59648","2024-03-02","Thomas",551,385,["hail"],0],["59562","2024-02-04","Colquitt",575,358,["funnelcloud"],0],["59465","2024-01-09","Colquitt",543,358,["wind"],0],["59074","2023-08-30","Clinch",739,372,["wind"],0],["59072","2023-08-30","Lowndes",666,405,["flood"],0],["59071","2023-08-30","Lowndes",659,418,["wind"],0],["59061","2023-08-30","Lowndes",657,411,["other"],0],["58855","2023-08-08","Colquitt",594,350,["other","damage"],0],["58854","2023-08-08","Colquitt",578,341,["wind"],0],["58563","2023-07-22","Crisp",570,235,["wind"],0],["57781","2023-06-22","Colquitt",584,344,["other","damage"],0],["57678","2023-06-19","Worth",563,301,["wind"],0],["57369","2023-06-13","Colquitt",565,324,["wind","damage"],0],["57342","2023-06-12","Colquitt",573,322,["other","damage"],0],["57339","2023-06-12","Colquitt",562,320,["hail"],0],["55830","2023-04-13","Toombs",789,218,["tornado"],0],["55829","2023-04-13","Jeff Davis",745,277,["funnelcloud"],0],["55828","2023-04-13","Atkinson",720,323,["wallcloud","rotation"],0],["55626","2023-04-01","Crisp",571,234,["wind"],0],["55043","2022-12-15","Colquitt",544,324,["other","damage"],0],["55042","2022-12-15","Colquitt",546,321,["other","damage"],0],["54786","2022-09-11","Cook",633,352,["other"],0],["54610","2022-08-10","Colquitt",566,324,["other","damage"],0],["54127","2022-06-14","Colquitt",566,324,["other"],0],["53621","2022-05-24","Colquitt",559,320,["other"],0],["53241","2022-05-06","Berrien",649,305,["other","damage"],0],["53240","2022-05-06","Berrien",649,305,["other"],0],["53149","2022-05-03","Berrien",660,316,["other"],0],["52631","2022-04-06","Brooks",628,432,["tornado"],0],["52595","2022-04-05","Baker",478,315,["tornado","damage"],1],["52594","2022-04-05","Baker",478,311,["tornado"],0],["51576","2021-12-30","Mitchell",506,313,["wallcloud","rotation"],0],["45552","2020-04-23","Colquitt",544,353,["damage"],0],["44659","2019-12-17","Baker",482,326,["wallcloud","rotation"],0],["39537","2018-12-02","Mitchell",529,336,["flood"],0],["39536","2018-12-02","Mitchell",529,336,["flood"],0],["37919","2018-07-22","Thomas",544,402,["hail"],0],["29795","2017-05-24","Thomas",533,379,["wallcloud"],0],["26155","2017-02-08","Colquitt",548,321,["wind"],0],["13503","2013-04-15","Clinch",763,396,["damage"],0]];
+const labels={tornado:"Tornado",funnelcloud:"Funnel cloud",wallcloud:"Wall cloud",rotation:"Rotation",hail:"Hail",wind:"Wind",flood:"Flood",other:"Other",damage:"Damage"};
+const colors=["#ff4055","#ff943b","#b28aef","#f278cb","#44ddbc","#ffda43","#36adff","#cbd5e1","#efa57a"];
+const keys=Object.keys(labels),color=k=>colors[keys.indexOf(k)];
+const root=document.getElementById('tae-jax-cwa-county-map'),svg=root.querySelector('svg'),el=id=>document.getElementById('rp-'+id);
+const year=el('year'),type=el('type'),show=el('show'),list=el('list');
+const node=(tag,attrs,parent)=>{let n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n};
+const layer=node('g',{id:'rp-layer','aria-label':'Historical storm reports'},svg);
+for(const y of [...new Set(data.map(r=>r[1].slice(0,4)))])year.add(new Option(y,y));
+for(const k of keys)type.add(new Option(labels[k],k));
+let rows=[];
+const title=r=>r[1]+' · '+r[2]+' · '+r[5].map(k=>labels[k]).join(' + ')+' · #'+r[0]+(r[6]?' (flagged)':'');
+function draw(){
+ layer.replaceChildren();
+ let selected=rows.find(r=>r[0]===list.value);
+ el('info').textContent=selected?title(selected)+(selected[6]?' — Flagged for review in source.':'')+(['44659','55829','55830'].includes(selected[0])?' — Reported county differs from the GPS boundary lookup.':''):'';
+ if(!show.checked)return;
+ const used=[],pins=[];
+ for(const r of rows){
+ let [id,,,a,b,tags]=r,x=a,y=b;
+ for(let j=1;j<600&&used.some(p=>Math.hypot(x-p[0],y-p[1])<21);j++){x=a+12*Math.sqrt(j)*Math.cos(j*2.4);y=b+12*Math.sqrt(j)*Math.sin(j*2.4)}
+ used.push([x,y]);if(x!==a)node('line',{x1:a,y1:b,x2:x,y2:y,stroke:'#364451','stroke-width':1.6,'pointer-events':'none'},layer);
+ pins.push({r,x,y})
+ }
+ for(const {r,x,y} of pins.sort((a,b)=>Number(a.r===selected)-Number(b.r===selected))){
+ let g=node('g',{transform:'translate('+x+' '+y+')',tabindex:0,role:'button','aria-label':title(r)},layer);
+ node('title',{},g).textContent=title(r);
+ if(r===selected)node('circle',{r:15,stroke:'#fff','stroke-width':5,fill:'#14283d'},g);
+ node('circle',{r:9,fill:color(type.value||r[5][0]),stroke:'#0a2033','stroke-width':2.6},g);
+ if(r[6])node('text',{'text-anchor':'middle',y:5,fill:'#081725','font-size':15,'font-weight':900},g).textContent='!';
+ g.onclick=()=>{list.value=r[0];draw()};
+ g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}
+ }
+}
+function filter(){
+ rows=data.filter(r=>r[1].startsWith(year.value)&&(!type.value||r[5].includes(type.value)));
+ el('count').textContent=rows.length+' of '+data.length;
+ list.replaceChildren(new Option(rows.length?'Select a pin or choose a report':'No matching reports',''));
+ for(const r of rows)list.add(new Option(title(r),r[0]));
+ el('key').replaceChildren();
+ for(let k of keys){let count=rows.filter(r=>r[5].includes(k)).length;if(!count||type.value&&type.value!==k)continue;
+ let span=document.createElement('span'),dot=document.createElement('i');dot.style.background=color(k);span.append(dot,labels[k]+' '+count);el('key').append(span)}
+ draw()
+}
+year.onchange=type.onchange=()=>{show.checked=true;filter()};list.onchange=()=>{show.checked=true;draw()};show.onchange=draw;
+el('reset').onclick=()=>{year.value=type.value='';show.checked=true;filter()};filter();
+if(parent!==window)new ResizeObserver(()=>parent.postMessage({event:'coverage-height',height:Math.ceil(root.getBoundingClientRect().bottom+24)},location.origin)).observe(root);
+})();
+</script></body>
 </html>
