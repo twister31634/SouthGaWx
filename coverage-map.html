@@ -1081,19 +1081,7 @@ svg {
 <text class="county-label" x="672.4" y="615.0" text-anchor="middle">Dixie</text>
 <text class="county-label" x="383.8" y="505.1" text-anchor="middle">Liberty</text></g>
   </svg>
-<section id="track-panel" aria-label="Recorded chase tracks">
-<div class="rp-head"><strong>Chase tracks</strong><span id="track-count" aria-live="polite"></span><label><input id="track-show" type="checkbox"> Show tracks</label></div>
-<div class="track-filters"><label>Track year<select id="track-year"><option value="">All years</option><option>2027</option><option selected>2026</option><option>2025</option></select></label>
-<label>Chase date<select id="track-date"></select></label></div>
-<p><b>Not all chase tracks are available.</b> Only recorded portions of selected 2026 chases are shown. Routes are simplified for the map. GPS gaps and areas near starts and stops are omitted for privacy.</p>
-</section>
-<style>
-#track-panel{margin:12px 0;padding:13px;border-radius:12px;background:var(--card);border:1px solid var(--border);font-size:13px;line-height:1.45}
-#track-panel label{font-weight:600;min-width:0}#track-panel p{font-size:12px;margin:8px 0 0}
-#track-panel strong:before{content:"";display:inline-block;vertical-align:middle;background:#01e6ff;border:2px solid #082047;width:25px;height:4px;border-radius:5px;margin-right:6px}
-.track-filters{display:grid;grid-template-columns:1fr 1.7fr;gap:9px;margin-top:9px}
-#track-panel select{display:block;width:100%;font:inherit;padding:7px;border:1px solid var(--border);color:var(--foreground);background:var(--background);border-radius:6px;cursor:pointer}
-</style>
+<p style="margin:10px 0;font-size:13px;line-height:1.5"><strong>County-level chase history</strong> · Not all chases are documented. Highlighted counties show where Larry chased. Pins show historical weather reports, independent of chase locations.</p>
 <section id="reports-panel" aria-label="Storm report archive">
 <div class="rp-head"><strong>Storm reports</strong><span id="rp-count" aria-live="polite"></span><label><input type="checkbox" id="rp-show" checked> Show pins</label></div>
 <div class="rp-controls"><label>Report year<select id="rp-year"><option value="">All years</option></select></label><label>Report type<select id="rp-type"><option value="">All types</option></select></label><button type="button" id="rp-reset">Reset</button></div>
@@ -1501,36 +1489,6 @@ function filter(){
 year.onchange=type.onchange=()=>{show.checked=true;filter()};list.onchange=()=>{show.checked=true;draw()};show.onchange=draw;
 el('reset').onclick=()=>{year.value=type.value='';show.checked=true;filter()};filter();
 if(parent!==window)new ResizeObserver(()=>parent.postMessage({event:'coverage-height',height:Math.ceil(root.getBoundingClientRect().bottom+24)},location.origin)).observe(root);
-})();
-</script><script>
-(()=>{
-const routes=[["2026-09-12","M568,237L571,234L569,231L571,231L572,232L568,237M567,247L567,264L564,269L564,281L563,288L562,288L564,298L563,298L563,303L561,305L559,314L560,314L560,319L565,323L568,331M568,336L575,342L575,345L578,346L579,349L583,353"],["2026-09-18","M603,349L604,348L623,349L623,350L627,350L631,352L629,350L629,346L627,342L621,309L620,309L619,303L615,300L615,295L617,294L617,286L614,280L612,279L608,269L598,258L595,250L592,248L592,246L589,244L588,241L584,237L583,229L582,229L581,223L578,218L578,214L577,214L577,208L576,208L576,202L575,202L575,183L576,183L579,163L576,157L576,154L575,154L574,138L577,126L579,124L579,117L578,117L578,104L579,104L578,89L579,89L579,86M24,562L27,551L31,545L30,545L30,540L28,538L26,526L25,526L25,523L22,517L16,512L14,507L12,506L8,498L8,495L7,495L7,491L3,485L-4,479L-6,479L-7,477L-15,473L-16,471L-20,470L-24,465L-27,464L-33,458L-36,447L-42,441L-44,434L-48,430L-48,425L-53,419L-54,413L-59,406L-60,398L-62,395L-63,384L-69,372L-78,364L-80,359L-82,358L-83,352L-84,352M-93,339L-95,335L-105,331L-110,326L-114,326L-122,322L-125,314L-125,308L-123,304L-124,304L-124,296L-126,295L-125,289L-123,287L-123,281L-120,280L-120,277L-123,273L-123,266L-121,266L-119,263L-117,263L-115,260L-113,260L-110,257L-105,256L-93,241L-97,239L-101,234L-110,234L-115,237L-129,235L-133,239M-136,245L-134,249L-137,249L-137,246"],["2026-09-20","M-84,351L-82,358L-78,364L-69,372L-65,380L-59,406L-53,416L-53,419L-48,425L-48,430L-44,434L-42,441L-36,447L-34,458L-30,460L-20,470L-10,475L-9,477L-7,477L-6,479L3,485L7,491L7,495L12,506L16,510L16,512L22,517L25,523L25,526L26,526L28,538L30,540L30,547L27,551L24,562M579,86L578,89L579,123L576,128L576,133L574,137L575,154L576,154L577,161L579,163L576,183L575,183L575,202L576,202L577,214L581,226L582,226L582,229L583,229L585,239L595,250L601,262L608,269L612,279L614,280L617,286L617,294L615,295L614,308L610,310L604,318L600,319L597,323L589,326L588,329L592,333"],["2026-10-09","M583,353L579,349L579,347L575,345L574,353L565,362L563,367L558,371L556,378L553,380L552,384L550,385L549,390L546,393L546,397L533,398L533,406L536,411L535,419L536,419L537,427L527,435L527,441L528,441L527,456L521,458L521,461L519,462L519,470L514,472L514,475L517,480L513,482L513,485L511,486L509,492L507,493L508,497L500,496L495,493L492,493L492,489L488,482L494,482L494,475L496,474L496,467L492,459L494,458L497,450L505,442L506,433L509,430L510,425L520,415L530,411L537,404L545,408L544,398L546,397L546,393L549,390L550,385L553,383L553,380L557,376L558,371L563,367L565,362L569,358L572,358"],["2026-10-10","M652,355L668,363L675,363L677,365L687,368"],["2026-10-10","M608,372L610,375L613,376L619,385L623,386L623,389L626,391M635,397L638,399L643,399L650,403L654,413L660,419L664,428L667,430L670,430L670,429L675,429L675,430L676,428L681,427L681,426L696,425L696,426L709,426L709,427L718,426L718,427L724,428L729,431L734,430L738,430L738,431L742,430L746,432L751,431L749,432L742,431L742,430L729,431L724,428L718,427L718,426L709,427L709,426L696,426L696,425L681,426L681,427L676,428L675,430L675,429L667,430L664,428L660,419L655,414L650,403L648,401L645,401L643,399L638,399L635,397M626,391L623,389L623,386L619,385L618,382L610,374L607,376L596,377L590,380L584,381L584,382"],["2026-12-06","M653,418L655,413L650,403L648,401L645,401L643,399L638,399L635,397M626,391L623,389L623,386L618,384L618,382L614,379L613,376L610,375L608,372M583,353L579,349L578,346L576,345L575,346L575,342L568,336M568,330L566,328L565,322L563,322L560,319L560,314L559,314L561,305L563,303L563,298L564,298L563,289L562,289L563,282L564,282L564,269L567,265L567,253L567,265L564,269L564,282L563,282L563,285L567,285L567,288L564,286L562,288L564,298L559,314L560,314L560,319L563,322L565,322L566,328L568,330M568,336L575,342L575,345L575,342L568,336"],["2026-12-07","M572,358L569,358L560,370L558,369L558,367L562,368L565,362L569,358L572,358M608,372L609,374L623,374L623,375L628,375L628,376L638,376L638,377L644,377L650,374L645,377L638,377L638,376L628,376L623,375L623,374L609,374L608,372"],["2026-12-14","M608,372L610,375L613,376L614,380L616,380L619,385L623,386L623,389L626,391M635,397L638,399L643,399L645,401L648,401L654,413L661,421L664,428L668,430L667,430L669,431L669,433L676,440L684,443L690,449L694,457L699,462L708,464L718,471L720,471L726,480L731,485L733,485L734,488L743,497L747,499L747,501L753,502L758,505L762,505L763,508L761,504L761,505L767,505L767,512L773,513L773,515L788,514L788,513L793,513L793,512L803,512L803,511L803,514L806,516L808,522L811,523L811,527L813,531L815,532L815,542L822,542L825,538L830,539L838,535L839,527L845,522L845,517L848,515L850,512L850,509L855,504L855,502L861,501L867,498L873,498L873,497L879,497L879,498L879,497L879,498L879,497L867,498L861,501L858,501L858,502L844,502L844,503L827,506L827,507L821,503L793,502L787,503L787,504L780,504L780,505L763,505L763,504L758,505L751,501L747,501L747,499L743,497L734,488L733,485L731,485L727,481L726,478L722,475L720,471L718,471L717,469L713,468L712,466L708,464L699,462L694,457L691,450L683,442L676,440L670,434L669,431L664,428L660,419L654,413L648,401L645,401L643,399L638,399L635,397"],["2026-12-15","M718,208L720,201L721,201L721,195L723,191L741,184L743,179L758,176L766,172L772,172L773,174L775,174L774,175L776,173L783,174L783,173L789,172L789,171L792,171L794,169L801,167L806,167L808,169L817,170L816,171L817,172"],["2026-12-16","M813,186L809,183L806,183L805,185L798,187L796,191L793,194L791,194L789,199L790,200L789,209L788,209L788,213L786,217L783,220L778,221L776,223L775,230L773,228L768,234L766,234L761,239L760,244L759,244L759,250L756,253L753,259L753,262L751,264L750,274L742,278L734,289L731,289L731,288L731,292L729,292L724,297L725,303L716,307L714,311L706,313L704,316L701,316L700,318L689,315L684,312L679,312L674,309L667,310L667,312L663,313L657,320L649,322L648,324L644,325L641,329L637,331L634,330L634,339L633,339L632,346L628,347L627,350L611,349L611,348L603,349"]];
-const root=document.getElementById('tae-jax-cwa-county-map'),svg=root.querySelector('svg'),ns='http://www.w3.org/2000/svg',layer=document.createElementNS(ns,'g');
-layer.setAttribute('id','chase-routes');layer.setAttribute('pointer-events','none');
-svg.insertBefore(layer,svg.querySelector('.labels'));
-const el=id=>document.getElementById('track-'+id),year=el('year'),date=el('date'),show=el('show');
-const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-function draw(){
- layer.replaceChildren();
- const visible=routes.filter(([d],i)=>d.startsWith(year.value)&&(!date.value||date.value===String(i)));
- el('count').textContent=!visible.length?'No tracks available for '+year.value:visible.length+(visible.length===1?' track':' tracks')+(show.checked?' shown':' available');
- if(!show.checked)return;
- for(const [color,width] of [['#082047','6'],['#01e6ff','3']])for(const [d,line] of visible){
- const path=document.createElementNS(ns,'path');
- for(const [k,v] of Object.entries({d:line,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'}))path.setAttribute(k,v);
- layer.append(path);
- }
-}
-function refresh(){
- const options=routes.filter(([d])=>d.startsWith(year.value));
- date.replaceChildren(new Option(options.length?'All available chases':'No tracks available',''));
- options.slice().reverse().forEach(row=>{
- const d=row[0],same=routes.filter(r=>r[0]===d);
- date.add(new Option(fmt(d)+(same.length>1?' · Chase '+(same.indexOf(row)+1):''),String(routes.indexOf(row))));
- });
- date.disabled=!options.length;draw()
-}
-year.onchange=()=>{show.checked=true;refresh()};date.onchange=()=>{show.checked=true;draw()};show.onchange=draw;refresh();
 })();
 </script></body>
 </html>
