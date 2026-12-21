@@ -124,6 +124,8 @@
   
     .regional-grid {grid-template-columns:minmax(0,1fr)}
     #tri-state {background:#0c2236;color:#fff;scroll-margin-top:110px}
+    #tri-state .weather-panel-head{flex-wrap:wrap}
+    #tri-state h3 span{flex-wrap:wrap;max-width:100%}
     #tri-state [hidden]{display:none!important}
     .tri-board{display:grid;grid-template-columns:minmax(0,1fr) 25%;align-items:center;background:#091b2d}
     .tri-board canvas{display:block;width:100%;height:auto}
@@ -258,7 +260,7 @@
             <div class="tri-board">
               <canvas width="1864" height="1168" aria-label="SPC Day 1 outlook for South Georgia, North Florida and Southeast Alabama with 22 town labels"></canvas>
               <div class="tri-side">
-                <h4>Highest risk in view</h4><strong id="risk"></strong>
+                <h4>Highest local risk</h4><strong id="risk"></strong>
                 <h4>Associated hazards</h4>
                 <p>Tornado <b id="h0"></b></p><p>Hail <b id="h1"></b></p><p>Wind <b id="h2"></b></p>
                 <small>Highest SPC probability shown anywhere in the map area. No contour does not mean zero risk.</small>
@@ -292,7 +294,7 @@
     <span>© 2026 Storm Chaser Larry Morrell</span>
     <p class="footer-disclaimer">This independently operated website is not operated by or endorsed by NOAA, the National Weather Service, the SKYWARN program, emergency management or any public-safety agency. Larry’s participation as a trained volunteer SKYWARN spotter does not make this an official government weather service. Always follow official National Weather Service warnings and instructions from local emergency officials.</p>
   </footer>
-  <script defer src="assets/tri-state-22.js"></script>
+  <script defer src="assets/tri-state-22.js?v=bb7f58bb"></script>
   <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script>
     const REGION_BOUNDS = L.latLngBounds([28.85,-86.15],[33.15,-80.55]);
